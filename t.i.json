@@ -1,0 +1,747 @@
+{
+  "name": "t.i",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Pedidos de Suporte tecnico",
+        "formDescription": "Utilize este formulario para fazer solicitacoes do tome de suporte tecnico",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "nome",
+              "placeholder": "seu nome",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Descrição da falha",
+              "fieldType": "textarea",
+              "placeholder": "Descreva em detalhe...",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Seu email",
+              "fieldType": "email",
+              "placeholder": "Seu email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Setor",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "RH"
+                  },
+                  {
+                    "option": "VENDAS"
+                  },
+                  {
+                    "option": "T.I"
+                  },
+                  {
+                    "option": "MARKETING"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "buttonLabel": "Enviar Solicitação",
+          "path": "Formulario-de-suporte",
+          "ignoreBots": true,
+          "useWorkflowTimezone": true
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -848,
+        16
+      ],
+      "id": "d2057b3c-f850-4577-b109-b4ff6d591822",
+      "name": "On form submission",
+      "webhookId": "3ea806a5-b456-4c75-a903-1cfca17ad09c"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw",
+          "mode": "list",
+          "cachedResultName": "solicitacao-suporte",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "nome"
+          ],
+          "schema": [
+            {
+              "id": "data/hora",
+              "displayName": "data/hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Descrição da falha",
+              "displayName": "Descrição da falha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seu email",
+              "displayName": "Seu email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Equipe",
+              "displayName": "Equipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        -176
+      ],
+      "id": "436ba6ba-cb1e-4e34-8d71-e928de94cd58",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uzmHvx8zcLKM84XP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53a4e769-05a8-4bbe-98b1-006314898a34",
+              "name": "nome",
+              "value": "={{ $json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "bd0030ad-a9a4-404b-ab01-321f4bc04ab9",
+              "name": "Descrição da falha",
+              "value": "={{ $json['Descrição da falha'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b87ce79a-f5ec-4fe0-add2-0dcb1c57811b",
+              "name": "Seu email",
+              "value": "={{ $json['Seu email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c3e8ff20-ff96-4a15-83fa-9e58e2934860",
+              "name": "Data/Hora",
+              "value": "={{ $json.submittedAt }}",
+              "type": "string"
+            },
+            {
+              "id": "9c3dd30d-a3d0-4eab-b3ea-22f6f5405e41",
+              "name": "Setor",
+              "value": "={{ $json.Setor }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -640,
+        16
+      ],
+      "id": "f5652232-0676-4bd9-9d41-053430ae781c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Setor }}",
+                    "rightValue": "RH",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "db99469a-c19b-4a01-99f6-c13987641eca"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "RH"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "39624ab5-2091-4f35-8f9d-6120fbe528c7",
+                    "leftValue": "={{ $('On form submission').item.json.Setor }}",
+                    "rightValue": "T.I",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "T.I"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0cdc9e3f-be0d-4b4c-aa50-2e08bc99f9a4",
+                    "leftValue": "={{ $('On form submission').item.json.Setor }}",
+                    "rightValue": "MARKETING",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "MARKETING"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c4c8f974-4105-4174-ab5e-fe6924a8fb35",
+                    "leftValue": "={{ $('On form submission').item.json.Setor }}",
+                    "rightValue": "VENDAS",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "VENDAS"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -416,
+        -16
+      ],
+      "id": "d6598d23-e24e-4d93-b049-fcbe635ebe18",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53a4e769-05a8-4bbe-98b1-006314898a34",
+              "name": "nome",
+              "value": "={{ $json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "bd0030ad-a9a4-404b-ab01-321f4bc04ab9",
+              "name": "Descrição da falha",
+              "value": "={{ $json['Descrição da falha'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b87ce79a-f5ec-4fe0-add2-0dcb1c57811b",
+              "name": "Seu email",
+              "value": "={{ $json['Seu email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "9c3dd30d-a3d0-4eab-b3ea-22f6f5405e41",
+              "name": "Equipe",
+              "value": "=Equipe 1",
+              "type": "string"
+            },
+            {
+              "id": "629abd66-b8b4-411b-87d4-f7bb70db8db4",
+              "name": "Data/Hora",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "304a2b7c-28db-4171-a491-d33d026017a6",
+              "name": "Status",
+              "value": "Na fila",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        -176
+      ],
+      "id": "709f52fc-64c5-45b1-81a3-57b18ee9f9fb",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "53a4e769-05a8-4bbe-98b1-006314898a34",
+              "name": "nome",
+              "value": "={{ $json.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "bd0030ad-a9a4-404b-ab01-321f4bc04ab9",
+              "name": "Descrição da falha",
+              "value": "={{ $json['Descrição da falha'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b87ce79a-f5ec-4fe0-add2-0dcb1c57811b",
+              "name": "Seu email",
+              "value": "={{ $json['Seu email'] }}",
+              "type": "string"
+            },
+            {
+              "id": "9c3dd30d-a3d0-4eab-b3ea-22f6f5405e41",
+              "name": "Equipe",
+              "value": "=Equipe 2",
+              "type": "string"
+            },
+            {
+              "id": "629abd66-b8b4-411b-87d4-f7bb70db8db4",
+              "name": "Data/Hora",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "e2de8d89-82ef-4078-8a4e-a514d2121323",
+              "name": "Status",
+              "value": "Na fila",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -96,
+        48
+      ],
+      "id": "8b3191b6-b160-4c57-a153-44659a270be0",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw",
+          "mode": "list",
+          "cachedResultName": "solicitacao-suporte",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Página1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1dWp7_yJ1Rd_9XvnRCPvHSr4oMSGviELn7VrhCCQM2Sw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "nome"
+          ],
+          "schema": [
+            {
+              "id": "data/hora",
+              "displayName": "data/hora",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Descrição da falha",
+              "displayName": "Descrição da falha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seu email",
+              "displayName": "Seu email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Equipe",
+              "displayName": "Equipe",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        48
+      ],
+      "id": "72311d75-f698-4050-853d-32cbcb92c787",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uzmHvx8zcLKM84XP",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Seu email'] }}",
+        "subject": "Solicitação recebida!",
+        "emailType": "text",
+        "message": "=Ola  {{ $json.nome }} sua solicitacao foi recebida com sucesso!\nDescrição:{{ $json['Descrição da falha'] }}\nData/hora:{{ $json['Data/Hora'] }}\n\nSua solicitação será tratada pela {{ $json.Equipe }}.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        48
+      ],
+      "id": "eed17058-a212-4ec0-9c21-7cf2da153be5",
+      "name": "Send a message1",
+      "webhookId": "bb079b39-b256-4a87-9132-74031f397835"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Seu email'] }}",
+        "subject": "Solicitação recebida!",
+        "emailType": "text",
+        "message": "=Ola  {{ $json.nome }} sua solicitacao foi recebida com sucesso!\nDescrição:{{ $json['Descrição da falha'] }}\nData/hora:{{ $json['Data/Hora'] }}\n\nSua solicitação será tratada pela {{ $json.Equipe }}.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        -176
+      ],
+      "id": "1167a4aa-d111-4813-8a9e-c3bb17f1b7ad",
+      "name": "Send a message",
+      "webhookId": "bb079b39-b256-4a87-9132-74031f397835"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Deu certo!",
+        "completionMessage": "Sua solicitação foi enviada com sucesso ao nosso time. Um email de follow-up foi enviado para você. Obrigado e aguarde!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        592,
+        -48
+      ],
+      "id": "71d205f3-563f-440d-a300-fa1b3519b00e",
+      "name": "Form",
+      "webhookId": "d155c7c4-69cc-4413-8254-e30478936345"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "America/Sao_Paulo",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "3e6642c5-28a0-419c-adb4-7c1513012d25",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "e71dade3d13a7e6d6e12536d69669c092c087b26c2f0ce9fe5145bb9c88cd30d"
+  },
+  "id": "i3ZI4FwkS4x9iIhz",
+  "tags": []
+}
